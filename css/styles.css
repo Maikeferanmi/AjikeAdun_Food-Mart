@@ -1,0 +1,176 @@
+body {
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      background-color: #F8FAF9;
+    }
+    .floating-bottom-nav {
+      bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+    .floating-whatsapp {
+      bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 5rem);
+    }
+    .back-to-top {
+      bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 9rem);
+    }
+    .site-footer {
+      animation: footer-entrance 450ms ease-out both;
+    }
+    .site-footer a,
+    .site-footer button {
+      transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+    }
+    .site-footer a:hover,
+    .site-footer button:hover {
+      transform: translateY(-2px);
+    }
+    .site-footer a:focus-visible,
+    .site-footer button:focus-visible {
+      outline: 2px solid #BBF7D0;
+      outline-offset: 3px;
+    }
+    .customer-guidance__item > summary {
+      list-style: none;
+    }
+    .customer-guidance__item > summary::-webkit-details-marker {
+      display: none;
+    }
+    .customer-guidance__chevron {
+      transition: transform 180ms ease;
+    }
+    .customer-guidance__item[open] .customer-guidance__chevron {
+      transform: rotate(180deg);
+    }
+    .product-card-reveal {
+      opacity: 0;
+    }
+    .product-card-reveal.is-visible {
+      animation: product-card-enter 420ms cubic-bezier(0.2, 0.65, 0.3, 1) var(--reveal-delay, 0ms) both;
+    }
+    @keyframes product-card-enter {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes footer-entrance {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes promotional-slide-in {
+      from {
+        opacity: 0;
+        transform: translateY(0.5rem);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .promotional-banner__slide {
+      animation: promotional-slide-in 400ms ease-out both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .site-footer {
+        animation: none;
+      }
+      .site-footer a,
+      .site-footer button {
+        transition: none;
+      }
+      .site-footer a:hover,
+      .site-footer button:hover {
+        transform: none;
+      }
+      .customer-guidance__chevron {
+        transition: none;
+      }
+      .product-card-reveal {
+        opacity: 1;
+        animation: none;
+      }
+      .promotional-banner__slide {
+        animation: none;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .floating-whatsapp {
+        bottom: 1.5rem;
+      }
+      .back-to-top {
+        bottom: 6.5rem;
+      }
+    }
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .site-loading {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      background: rgba(248, 250, 249, 0.96);
+      color: #166534;
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+    .site-loading[hidden] {
+      display: none;
+    }
+    .site-loading__icon {
+      position: relative;
+      display: grid;
+      width: 4.5rem;
+      height: 4.5rem;
+      place-items: center;
+    }
+    .site-loading__icon::before {
+      position: absolute;
+      inset: 0;
+      border: 3px solid #dcfce7;
+      border-top-color: #166534;
+      border-radius: 50%;
+      animation: site-loading-spin 900ms linear infinite;
+      content: "";
+    }
+    .site-loading__icon img {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 0.75rem;
+      object-fit: cover;
+    }
+    @keyframes site-loading-spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    @keyframes pulse-subtle {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    .animate-pulse-subtle {
+      animation: pulse-subtle 2s infinite ease-in-out;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .site-loading__icon::before {
+        animation: none;
+      }
+    }

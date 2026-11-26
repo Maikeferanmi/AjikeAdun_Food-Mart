@@ -1,0 +1,21 @@
+node_modules/
+data/
+.env
+.env.*
+!.env.example
+
+# Local databases and customer files
+uploads/
+receipts/
+*.sqlite*
+*.db
+*.db-*
+
+# Credentials and private keys
+*credentials*.json
+*service-account*.json
+*secrets*.json
+*.pem
+*.key
+*.p12
+*.pfx

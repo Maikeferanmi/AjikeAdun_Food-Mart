@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#166534">
+  <title>Administrator Login | Ajike Adun Food Mart</title>
+  <link rel="icon" type="image/jpeg" href="/assets/images/favicon.jpeg">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/tailwind.config.js"></script>
+</head>
+<body class="min-h-screen bg-[#F8FAF9] text-slate-800 antialiased">
+  <main class="flex min-h-screen items-center justify-center px-4 py-10">
+    <section class="w-full max-w-md rounded-3xl border border-brand-100 bg-white p-7 shadow-xl sm:p-9">
+      <a href="/" class="mb-8 inline-flex items-center gap-3" aria-label="Ajike Adun Food Mart home">
+        <img src="/assets/images/favicon.jpeg" alt="" class="h-12 w-12 rounded-2xl object-cover">
+        <span>
+          <span class="block text-lg font-extrabold leading-tight text-brand-900">Ajike Adun</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-brand-600">Food Mart</span>
+        </span>
+      </a>
+      <p class="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-700">Administrator access</p>
+      <h1 class="text-2xl font-extrabold text-slate-900">Sign in to your dashboard</h1>
+      <p class="mt-2 text-sm leading-6 text-slate-500">Use your administrator email and password to manage the store.</p>
+
+      <form id="admin-login-form" class="mt-7 space-y-4">
+        <label class="block text-sm font-semibold text-slate-700" for="admin-email">
+          Email address
+          <input id="admin-email" name="email" type="email" required autocomplete="username" maxlength="254"
+            class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-100">
+        </label>
+        <div class="block text-sm font-semibold text-slate-700">
+          <label for="admin-password">Password</label>
+          <div class="relative mt-1.5">
+            <input id="admin-password" name="password" type="password" required autocomplete="current-password" maxlength="128"
+              class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 pr-16 text-sm outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-100">
+            <button id="toggle-admin-password" type="button"
+              class="absolute inset-y-0 right-0 px-3.5 text-xs font-bold text-brand-700 hover:text-brand-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+              aria-label="Show password" aria-controls="admin-password" aria-pressed="false">
+              Show
+            </button>
+          </div>
+        </div>
+        <p id="login-error" class="hidden rounded-xl bg-red-50 px-3.5 py-3 text-sm text-red-700" role="alert"></p>
+        <button id="login-submit" type="submit"
+          class="w-full rounded-xl bg-brand-700 px-4 py-3 text-sm font-bold text-white transition hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-60">
+          Sign in securely
+        </button>
+      </form>
+
+      <a href="/" class="mt-6 inline-block text-sm font-semibold text-brand-700 hover:text-brand-900">Return to marketplace</a>
+    </section>
+  </main>
+  <div id="site-loading" class="site-loading" role="status" aria-live="polite">
+    <span class="site-loading__icon">
+      <img src="/assets/images/favicon.jpeg" alt="">
+    </span>
+    <span>Loading Ajike Adun...</span>
+  </div>
+  <script src="/js/features/loading.js"></script>
+  <script src="/js/features/authentication.js"></script>
+  <script src="/js/admin-login.js" defer></script>
+</body>
+</html>

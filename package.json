@@ -1,0 +1,28 @@
+{
+  "name": "ajike-adun-food-mart",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "babel js/app.jsx --presets @babel/preset-react --out-file js/app.js",
+    "dev": "node server/index.js",
+    "start": "node server/index.js",
+    "admin:create": "node scripts/create-admin.js",
+    "admin:reset": "node scripts/reset-admin.js",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@babel/cli": "^7.27.2",
+    "@babel/core": "^7.27.4",
+    "@babel/preset-react": "^7.27.1"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.2.0",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0",
+    "multer": "^2.0.2"
+  }
+}
