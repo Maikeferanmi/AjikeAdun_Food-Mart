@@ -1,5 +1,7 @@
 node_modules/
 data/
+!js/data/
+!js/data/catalog.js
 .env
 .env.*
 !.env.example
