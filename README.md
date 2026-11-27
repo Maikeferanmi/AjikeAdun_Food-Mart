@@ -17,6 +17,18 @@ To replace an administrator's password, run `npm run admin:reset` in the same pr
 
 The dashboard is available at `/admin`; the sign-in page is `/admin/login`. Sessions expire after eight hours and use an HTTP-only, SameSite=Strict cookie that is Secure in production. Admin mutations also require a CSRF token and same-origin request. In production, set `NODE_ENV=production` and `APP_ORIGIN` to the exact public HTTPS origin (for example `https://shop.example.com`). Set `TRUST_PROXY=1` only when the app is behind a trusted reverse proxy. Set `AJIKE_DATABASE` to a persistent SQLite file path when the default `data/ajike.sqlite` location is not persistent.
 
+## Deploying on Render
+
+The root `render.yaml` defines a Node web service that serves the storefront, admin login, and API from one origin. It uses a Frankfurt region, a small paid service plan, and a 1 GB persistent disk for the SQLite database and uploaded receipts. At current listed rates, the plan and disk total about $7.25/month before bandwidth overages; review current [Render pricing](https://render.com/pricing) before deploying.
+
+1. Commit and push the project to GitHub. Ensure `js/data/catalog.js` is included; the `.gitignore` exception allows it to be committed.
+2. In Render, choose **New → Blueprint**, connect the GitHub repository, and select the branch containing `render.yaml`.
+3. Review the service and disk costs, then apply the Blueprint.
+4. After the first deploy succeeds, open the service Shell and run `npm run admin:create` to create the administrator account.
+5. Open the Render service URL. Sign in at `/admin/login`.
+
+Render's `RENDER_EXTERNAL_URL` is used as the production origin by default. If using a custom domain, set `APP_ORIGIN` to that exact HTTPS origin in the Render environment settings. The `APP_ORIGIN` setting takes precedence.
+
 The public storefront reads its catalog from the server. Admin product changes and order-status updates are persisted in SQLite and require an authenticated admin session plus a CSRF token. Customer orders are created by the public checkout endpoint; prices are recalculated from the server catalog. If browser-local products or orders from the previous version are detected, an administrator can explicitly import them from the dashboard.
 
 Administrators can add, edit, activate, feature, and delete storefront announcements in the Promotions dashboard tab. Active announcements rotate on the homepage; the featured announcement appears first. Uploaded images and announcement details are stored in SQLite, and open storefronts refresh announcement data automatically.

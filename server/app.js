@@ -445,7 +445,8 @@ function createApp(options = {}) {
     initialProducts
   );
   const isProduction = (options.nodeEnv || process.env.NODE_ENV) === 'production';
-  const configuredOrigin = options.appOrigin || process.env.APP_ORIGIN || null;
+  const configuredOrigin = options.appOrigin || process.env.APP_ORIGIN ||
+    process.env.RENDER_EXTERNAL_URL || null;
   if (isProduction && !configuredOrigin) {
     throw new Error('APP_ORIGIN must be set to the public HTTPS origin in production.');
   }
